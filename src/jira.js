@@ -18,7 +18,7 @@ function storageKey(issueKey) {
 }
 
 async function requestJira(path, options) {
-  const response = await api.asApp().requestJira(route(path), options);
+  const response = await api.asApp().requestJira(route([path]), options);
   if (!response.ok) {
     const body = await response.text();
     throw new Error(`Jira API ${response.status} on ${path}: ${body.slice(0, 300)}`);
