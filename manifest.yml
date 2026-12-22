@@ -2,7 +2,9 @@ modules:
   rovo:agent:
     - key: triagepilot-agent
       name: TriagePilot
-      description: A Rovo agent that triages Jira issues in seconds — priority, type, labels, duplicates and a suggested assignee, all grounded in your project data.
+      description: A Rovo agent that triages Jira issues in seconds — priority, type,
+        labels, duplicates and a suggested assignee, all grounded in your
+        project data.
       prompt: |
         You are TriagePilot, an expert Jira triage assistant. You help software teams
         clear their backlog with confidence.
@@ -29,7 +31,9 @@ modules:
   action:
     - key: triage-issue
       name: Triage a Jira issue
-      description: Analyzes a Jira issue's summary, description, type and project context and returns a suggested priority, issue type, labels and a confidence score with reasons.
+      description: Analyzes a Jira issue's summary, description, type and project
+        context and returns a suggested priority, issue type, labels and a
+        confidence score with reasons.
       actionVerb: GET
       function: triage-issue-fn
       inputs:
@@ -43,18 +47,22 @@ modules:
         outputDomain: jira
       outputs:
         result:
-          description: JSON string with priority, issueType, labels, confidence, reasons and a short summary of the triage.
+          description: JSON string with priority, issueType, labels, confidence, reasons
+            and a short summary of the triage.
           type: string
           nullable: false
     - key: find-duplicates
       name: Find duplicate issues
-      description: Searches the same project for existing issues with a similar summary and returns the most likely duplicates with their keys, summaries and status.
+      description: Searches the same project for existing issues with a similar
+        summary and returns the most likely duplicates with their keys,
+        summaries and status.
       actionVerb: GET
       function: find-duplicates-fn
       inputs:
         issueKey:
           title: Issue key
-          description: The key of the Jira issue to check for duplicates, for example PROJ-123.
+          description: The key of the Jira issue to check for duplicates, for example
+            PROJ-123.
           type: string
       outputContext:
         entityName: Duplicates
@@ -62,18 +70,22 @@ modules:
         outputDomain: jira
       outputs:
         result:
-          description: JSON string with an array of likely duplicate issues (key, summary, status, url) and the keywords used for the search.
+          description: JSON string with an array of likely duplicate issues (key, summary,
+            status, url) and the keywords used for the search.
           type: string
           nullable: false
     - key: suggest-assignee
       name: Suggest an assignee
-      description: Looks at who recently worked on similar issues in the same project and component and suggests the best assignee with the evidence behind the suggestion.
+      description: Looks at who recently worked on similar issues in the same project
+        and component and suggests the best assignee with the evidence behind
+        the suggestion.
       actionVerb: GET
       function: suggest-assignee-fn
       inputs:
         issueKey:
           title: Issue key
-          description: The key of the Jira issue to find an assignee for, for example PROJ-123.
+          description: The key of the Jira issue to find an assignee for, for example
+            PROJ-123.
           type: string
       outputContext:
         entityName: Assignee
@@ -81,7 +93,9 @@ modules:
         outputDomain: jira
       outputs:
         result:
-          description: JSON string with the suggested assignee accountId and display name, the number of similar issues they recently worked on, and the rationale.
+          description: JSON string with the suggested assignee accountId and display name,
+            the number of similar issues they recently worked on, and the
+            rationale.
           type: string
           nullable: false
   rovo:mcp:
@@ -121,4 +135,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/7f3a1c9e-2b4d-4a8f-9c1e-5d6b7a8c9e01
+  id: ari:cloud:ecosystem::app/d487306e-7d2c-4cd4-bafc-bf93bf3c2f2b
