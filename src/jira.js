@@ -159,4 +159,3 @@ export async function applyTriage(issueKey, triage) {
   });
   return triage;
 }
-return response.text().then((t) => (t ?
