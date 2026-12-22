@@ -20,8 +20,7 @@ jobs:
       - name: Register app if manifest still has placeholder id
         run: |
           if grep -q "7f3a1c9e-2b4d-4a8f-9c1e-5d6b7a8c9e01" manifest.yml; then
-            forge developer-spaces create TriagePilot --non-interactive || true
-            forge register TriagePilot --non-interactive --accept-terms
+            forge register TriagePilot --non-interactive --accept-terms --developer-space-id d4206904-df6f-468e-be3a-dd370fcfb677
             git config user.name reinaldyalt
             git config user.email reinaldyalaratte@gmail.com
             git add manifest.yml
