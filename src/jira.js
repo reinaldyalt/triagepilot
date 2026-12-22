@@ -7,7 +7,8 @@
  * panel can show it without re-running the analysis.
  */
 
-import api, { route, storage } from '@forge/api';
+import api, { route } from '@forge/api';
+import { kvs as storage } from '@forge/kvs';
 import { buildTriage, extractKeywords } from './rules.js';
 
 const ISSUE_FIELDS = 'summary,description,issuetype,priority,status,labels,components,assignee,project';
