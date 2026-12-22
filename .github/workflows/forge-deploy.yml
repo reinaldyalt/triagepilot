@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install -g @forge/cli@16.2.0
+        - run: forge settings set usage-analytics false
       - run: forge whoami --non-interactive
       - name: Register app if manifest still has placeholder id
         run: |
