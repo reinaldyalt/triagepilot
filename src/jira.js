@@ -23,7 +23,7 @@ async function requestJira(path, options) {
     const body = await response.text();
     throw new Error(`Jira API ${response.status} on ${path}: ${body.slice(0, 300)}`);
   }
-  return response.json();
+  return response.text().then((t)=> (t ? JSON.parse(t) : null));
 }
 
 function toIssueInput(issue) {
@@ -159,3 +159,4 @@ export async function applyTriage(issueKey, triage) {
   });
   return triage;
 }
+return response.text().then((t) => (t ? 
